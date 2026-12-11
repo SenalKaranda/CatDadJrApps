@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The test APK of :core:app only (never merged into the library or an app): the activity that the instrumented tests
+  start, written as an app writes its MainActivity. Not exported: the instrumentation starts it in its own process.
+  Spec: docs/specs/00-shared-platform.md §4 (single activity), §9.2 (components are not exported).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <activity
+            android:name="studio.catdad.jr.core.app.ShellDeviceActivity"
+            android:exported="false" />
+        <activity
+            android:name="studio.catdad.jr.core.app.PromptDeviceActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

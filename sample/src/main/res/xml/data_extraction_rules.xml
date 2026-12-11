@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CatDad Jr backup rules — TEMPLATE. Copy to <app>/src/main/res/xml/data_extraction_rules.xml and
+  reference it with android:dataExtractionRules="@xml/data_extraction_rules".
+
+  Spec: docs/specs/00-shared-platform.md §6.6 (PIN material never leaves the device), §8.1 (locations),
+        §8.8 (backup), §9.6 check 4; docs/agents/SUBAGENT-BRIEFING.md §1.8.
+
+  How these rules work (Android 12+; minSdk is 36, so android:fullBackupContent is not needed):
+    * Once a section has an <include>, ONLY the included paths are backed up. So caches, thumbnails,
+      diagnostics, quarantine/ and anything a later change adds are left out unless listed here.
+    * <exclude> always wins over <include>.
+    * A missing section means "copy everything" for that mode. Keep all three sections.
+    * disableIfNoEncryptionCapabilities="true": no cloud backup from a device without a screen lock,
+      because that backup would not be end-to-end encrypted.
+
+  What is backed up (00 §8.8): creations (filesDir/creations/), the index databases, and the
+  DataStore preferences in filesDir/datastore/ (feature flags, 00 §5).
+
+  What must never be backed up: the parent PIN store parental.pb (00 §6.3). It lives in
+  noBackupFilesDir, which Android never backs up; the <exclude> below also covers the default
+  DataStore directory, in case the file is ever created there by mistake.
+
+  Cross-platform transfer (to iOS, Android 16 QPR2 / API 36.1+): there is no CatDad Jr iOS app, and the
+  platform-specific-params name no real app (an Apple team id is 10 characters), so nothing should ever
+  be transferred. The section still lists the least data: only the DataStore directory, without
+  parental.pb (lint requires every <exclude> to sit inside an <include>). The section is declared
+  because the official docs do not say what a missing <cross-platform-transfer> means (UNCONFIRMED; the
+  generic rule "a missing section means that mode is fully enabled" may apply). docs/build/README.md §9.
+
+  The catdad.security plugin fails the build if any of the three sections is missing, if one does not
+  exclude parental.pb, if any rule could reach a parental.pb, or if another section is added. Before
+  adding an <include>, check that the path holds no PIN material, no Keystore-dependent file and no
+  diagnostics.
+-->
+<data-extraction-rules>
+
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="creations" />
+        <include domain="file" path="datastore" />
+        <include domain="database" path="." />
+        <exclude domain="file" path="datastore/parental.pb" />
+    </cloud-backup>
+
+    <device-transfer>
+        <include domain="file" path="creations" />
+        <include domain="file" path="datastore" />
+        <include domain="database" path="." />
+        <exclude domain="file" path="datastore/parental.pb" />
+    </device-transfer>
+
+    <cross-platform-transfer platform="ios">
+        <include domain="file" path="datastore" />
+        <exclude domain="file" path="datastore/parental.pb" />
+        <platform-specific-params bundleId="studio.catdad.jr.none" teamId="NONE" contentVersion="0" />
+    </cross-platform-transfer>
+
+</data-extraction-rules>

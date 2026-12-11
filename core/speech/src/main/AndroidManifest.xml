@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:speech library manifest (WP-C07). Merged into every app that depends on this library.
+
+  Spec: docs/specs/00-shared-platform.md §9.1 (no new permission: in particular never QUERY_ALL_PACKAGES),
+        §9.2 (components), §13 WP-C07 ("Declares the <queries> for android.intent.action.TTS_SERVICE in its own
+        manifest"). The app specs rely on it: none of them declares a TTS query of its own.
+
+  Package visibility (Android 11+): the speech engine lists the installed text-to-speech engines the way
+  TextToSpeech.getEngines() does (PackageManager.queryIntentServices with this intent) and reads each engine's
+  ApplicationInfo flags (FLAG_SYSTEM / FLAG_UPDATED_SYSTEM_APP) to use system engines only. This one <queries> entry
+  makes exactly the apps that offer a TTS service visible to this app, and nothing else. No permission, no
+  component: keep it that way (ManifestTest checks this file).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+</manifest>

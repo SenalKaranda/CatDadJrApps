@@ -1,0 +1,19 @@
+# Line endings. The repo is developed on Windows and may be built on Linux or macOS.
+* text=auto
+
+# Shell scripts must keep LF, or they do not run under bash.
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows scripts.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files are never converted.
+*.jar binary
+*.png binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.ogg binary
+*.wav binary

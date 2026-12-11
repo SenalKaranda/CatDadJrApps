@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:parentarea (WP-C08): the parent area's shared scaffold (00-shared-platform §6.7) and the first run (§6.2).
+  Parent-facing: plain adult text. Menu paths in Android Settings differ between devices, so the help names what to
+  look for and does not promise an exact path.
+-->
+<resources>
+    <!-- The scaffold. -->
+    <string name="pa_title">Parent area</string>
+    <string name="pa_done">Done</string>
+    <string name="pa_back">Back</string>
+    <string name="pa_cancel">Cancel</string>
+    <string name="pa_not_saved">That couldn\'t be saved. Please try again.</string>
+
+    <!-- The sections (00 §6.7), with one line each for the list. -->
+    <string name="pa_section_profile">Child profile</string>
+    <string name="pa_section_profile_summary">Your child\'s age band</string>
+    <string name="pa_section_features">Features</string>
+    <string name="pa_section_features_summary">What your child can see and do</string>
+    <string name="pa_section_look">Look and sound</string>
+    <string name="pa_section_look_summary">Colours, button size, sounds, motion</string>
+    <string name="pa_section_creations">Creations</string>
+    <string name="pa_section_creations_summary">What your child has made</string>
+    <string name="pa_section_security">Security</string>
+    <string name="pa_section_security_summary">PIN, recovery code, sharing</string>
+    <string name="pa_section_help">Help</string>
+    <string name="pa_section_help_summary">Keeping your child in this app, privacy</string>
+    <string name="pa_section_about">About</string>
+    <string name="pa_section_about_summary">Version, contact, licences</string>
+    <string name="pa_section_diagnostics">Diagnostics</string>
+    <string name="pa_section_diagnostics_summary">Crash log and set-aside files</string>
+
+    <!-- 1. Child profile, and first-run step 4. -->
+    <string name="pa_profile_intro">Pick your child\'s age band. It sets every feature and the button size to a good start for that age. You can change single features afterwards.</string>
+    <string name="pa_profile_replaces">Picking an age band replaces your own feature choices.</string>
+    <string name="pa_preset_little_text">The simplest set-up: the biggest buttons and the fewest features.</string>
+    <string name="pa_preset_growing_text">Medium buttons and more to do.</string>
+    <string name="pa_preset_big_kid_text">Standard buttons and the most features.</string>
+    <string name="pa_preset_custom_text">Your own choice of features.</string>
+    <string name="pa_preset_keep">Keep my current settings</string>
+    <string name="pa_preset_keep_text">The features and button size this app already has, for example from a backup.</string>
+
+    <!-- 3. Look and sound. -->
+    <string name="pa_look_theme">Colour theme</string>
+    <string name="pa_look_theme_text">The colours of your child\'s screens. With \"Choose colours\" on, your child can pick another.</string>
+    <string name="pa_look_follow_system">Follow the device\'s dark mode</string>
+    <string name="pa_look_follow_system_text">The app\'s own theme turns dark when the device does.</string>
+    <string name="pa_look_size">Button size</string>
+    <string name="pa_look_size_default">Standard for the age band</string>
+    <string name="pa_look_left_handed">Left-handed layout</string>
+    <string name="pa_look_left_handed_text">Mirrors the toolbars, so the drawing hand doesn\'t cover them.</string>
+    <string name="pa_look_switches">Sound and motion</string>
+    <string name="pa_speech_hint_title">Spoken words can\'t be heard</string>
+    <string name="pa_speech_hint_no_engine">This device has no built-in text-to-speech engine switched on. Look for \"Text-to-speech\" in Android Settings.</string>
+    <string name="pa_speech_hint_no_voice">The built-in speech engine has no downloaded voice for this app\'s language. Download one under \"Text-to-speech\" in Android Settings. Voices that need the internet are never used.</string>
+    <string name="pa_speech_hint_failed">The device\'s speech engine didn\'t start. It is tried again the next time the app is opened; if it keeps failing, check \"Text-to-speech\" in Android Settings.</string>
+
+    <!-- 4. Creations: the shared delete-all confirmation. -->
+    <string name="pa_delete_all_confirm">Delete</string>
+    <string name="pa_delete_all_pin_note">You\'ll be asked for your PIN.</string>
+
+    <!-- 6. Security. -->
+    <string name="pa_security_change_pin">Change PIN</string>
+    <string name="pa_security_new_code">Make a new recovery code</string>
+    <string name="pa_security_new_code_text">A recovery code can\'t be shown again: only a new one can be made. The old code then stops working.</string>
+    <string name="pa_security_lockout_title">Wrong tries</string>
+    <string name="pa_security_lockout_none">No wrong PIN tries since the last right one.</string>
+    <plurals name="pa_security_lockout_failed">
+        <item quantity="one">%d wrong try in a row. After 5, there is a wait before the next try.</item>
+        <item quantity="other">%d wrong tries in a row. After 5, there is a wait before the next try.</item>
+    </plurals>
+    <!-- %1$d: minutes, rounded up. -->
+    <plurals name="pa_security_lockout_wait">
+        <item quantity="one">Locked: the next try is possible in about %1$d minute.</item>
+        <item quantity="other">Locked: the next try is possible in about %1$d minutes.</item>
+    </plurals>
+    <string name="pa_security_ask_share">Ask for PIN each time I share</string>
+    <string name="pa_security_ask_share_text">With sharing on, every share needs your PIN. Off: your child can share without you.</string>
+    <string name="pa_security_read_aloud">Read PIN keys aloud (for screen-reader users)</string>
+    <string name="pa_security_read_aloud_text">Off: a screen reader says only \"PIN key\" for each key, so nobody nearby hears your PIN. On: it says each digit.</string>
+    <string name="pa_security_import_note">Adding a photo always asks for your PIN.</string>
+
+    <!-- 7. Help. -->
+    <string name="pa_help_pinning_title">How to keep your child in this app</string>
+    <string name="pa_help_pinning_text">Android\'s app pinning keeps one app on screen until a grown-up unpins it. This app can\'t stop the Home or Recents buttons by itself; pinning can.</string>
+    <string name="pa_help_pinning_step_1">1. In Android Settings, search for \"App pinning\" (on some devices \"Pin windows\" or \"Screen pinning\") and turn it on. Also turn on the option that asks for the device\'s PIN before unpinning.</string>
+    <string name="pa_help_pinning_step_2">2. Come back here and tap \"Pin this app now\", or open Recents, tap this app\'s icon and choose Pin.</string>
+    <string name="pa_help_pinning_step_3">3. To unpin, swipe up and hold, or hold Back and Recents together, then enter the device\'s PIN.</string>
+    <string name="pa_help_pin_now">Pin this app now</string>
+    <string name="pa_help_pin_failed">Pinning didn\'t start. Turn on app pinning in Android Settings first.</string>
+    <string name="pa_help_keyboard_title">The keyboard is another app</string>
+    <string name="pa_help_keyboard_text">When your child types, the device\'s keyboard app is on screen. Its own settings, clipboard, GIF and sticker search, voice typing and translation are outside this app, and so are the system\'s keyboard shortcuts. Only app pinning keeps your child from leaving through them.</string>
+    <string name="pa_help_storage_title">If the PIN and the code are lost</string>
+    <string name="pa_help_storage_text">There is no back door. The only way back is Android Settings → Apps → this app → Storage → Clear storage, which deletes everything in this app, including your child\'s creations. Anyone who can open Android Settings can do the same and so remove the PIN: app pinning keeps a child away from Settings.</string>
+
+    <!-- 8. About. -->
+    <string name="pa_about_licences">Licences</string>
+    <string name="pa_about_no_mail">No email app on this device could open that.</string>
+
+    <!-- The first run (00 §6.2). -->
+    <string name="pa_first_title">A grown-up sets this app up</string>
+    <string name="pa_first_text">It takes about a minute: a parent PIN, a recovery code, and your child\'s age band. Your child can start when you\'re done.</string>
+    <string name="pa_first_continue">Continue</string>
+    <string name="pa_first_age_title">How old is your child?</string>
+    <string name="pa_first_finish">Finish</string>
+    <string name="pa_first_resume_title">Almost ready</string>
+    <string name="pa_first_resume_text">A grown-up needs to finish setting up this app. Enter the parent PIN to carry on.</string>
+    <string name="pa_first_resume_button">Enter parent PIN</string>
+</resources>

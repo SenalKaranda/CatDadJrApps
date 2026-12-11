@@ -1,0 +1,35 @@
+# Local tooling state (never commit)
+.claude/
+
+# Gradle / build
+.gradle/
+build/
+**/build/
+!docs/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Local config & secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / outputs
+*.log
+*.apk
+*.aab

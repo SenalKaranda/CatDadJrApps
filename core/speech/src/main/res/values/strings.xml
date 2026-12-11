@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The language the app's own text is in, as a BCP 47 language tag. Spoken labels are the app's strings, so the
+      voice must speak this language, whatever the device language is (a French tablet shows these English strings
+      until the app ships French ones). Each translation sets its own value (values-fr: "fr"), so it always names the
+      language Android actually picked for the strings. Not shown to anyone.
+    -->
+    <string name="speech_text_language">en</string>
+
+    <!--
+      The parent area's hint for SpeechAvailability.NonSystemDefault (shown by WP-C08; parent-facing, plain adult
+      text): the default text-to-speech engine in the system settings is a downloaded one, so speech stays off.
+    -->
+    <string name="speech_hint_non_system_default">Set a built-in speech engine as the default in Android settings.</string>
+</resources>

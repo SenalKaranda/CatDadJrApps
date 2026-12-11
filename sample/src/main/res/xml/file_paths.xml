@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CatDad Jr FileProvider paths — TEMPLATE. Copy to <app>/src/main/res/xml/file_paths.xml.
+
+  Spec: docs/specs/00-shared-platform.md §8.1 (cacheDir/share/ is the only share location),
+        §8.6 (share flow), §9.2 (FileProvider is never exported).
+
+  Exactly one entry: cacheDir/share/. Exports are written there first, then shared with a per-URI
+  read grant. The catdad.security plugin fails the build on any other element or path
+  (files-path, external-path, root-path, a wider cache-path, …), because a wider path would let a
+  share grant reach creations, databases or the parent PIN store.
+-->
+<paths>
+    <cache-path
+        name="share"
+        path="share/" />
+</paths>

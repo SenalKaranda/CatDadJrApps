@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:diagnostics (WP-C06): the parent's diagnostics viewer (00-shared-platform §6.7 item 9). Parent-facing: plain
+  adult text. The log's own content (class names, exit reason names, event codes) is shown as it is, not translated.
+-->
+<resources>
+    <string name="diag_title">Diagnostics</string>
+    <string name="diag_intro">A record of crashes and app exits on this device, to help when something goes wrong. It holds no messages, names or content, and it is never sent anywhere. Copy it only if you want to pass it on, for example to support.</string>
+    <string name="diag_copy">Copy diagnostics</string>
+    <string name="diag_clear">Clear diagnostics</string>
+    <!-- The clipboard label of the copied text. -->
+    <string name="diag_clip_label">CatDad Jr diagnostics</string>
+
+    <!-- The log. -->
+    <string name="diag_log_title">Log</string>
+    <string name="diag_log_empty">Nothing recorded.</string>
+    <!-- %1$s: an exception class name, such as java.lang.IllegalStateException. -->
+    <string name="diag_crash">Crash: %1$s</string>
+    <!-- %1$s: the platform's exit reason name, such as LOW_MEMORY. -->
+    <string name="diag_exit">App exit: %1$s</string>
+    <!-- %1$d: the exit status or signal number; %2$s: the platform's importance name, such as FOREGROUND. -->
+    <string name="diag_exit_detail">Status %1$d, importance %2$s</string>
+    <!-- %1$s: an event code, such as launcher.widget-bind-failed. -->
+    <string name="diag_event">Event: %1$s</string>
+    <plurals name="diag_event_count">
+        <item quantity="one">%d time in a row</item>
+        <item quantity="other">%d times in a row</item>
+    </plurals>
+    <string name="diag_show_details">Show details</string>
+    <string name="diag_hide_details">Hide details</string>
+    <string name="diag_details_shown">Details shown</string>
+    <string name="diag_details_hidden">Details hidden</string>
+
+    <!-- The quarantine: files that could not be opened. -->
+    <string name="diag_quarantine_title">Set-aside files</string>
+    <string name="diag_quarantine_intro">Files that could not be opened are set aside here instead of being deleted. Restore one to try it again, for example after an app update.</string>
+    <string name="diag_quarantine_empty">No files set aside.</string>
+    <!-- %1$s: a reason code, such as file.corrupt. -->
+    <string name="diag_quarantine_reason">Reason: %1$s</string>
+    <!-- %1$s: where it came from (a code such as document); %2$s: the number of files; %3$s: the size, such as 12 kB. -->
+    <string name="diag_quarantine_detail">From %1$s · %2$s · %3$s</string>
+    <plurals name="diag_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="diag_restore">Restore</string>
+    <string name="diag_delete">Delete</string>
+    <string name="diag_delete_all">Delete all</string>
+    <string name="diag_cancel">Cancel</string>
+
+    <!-- Confirmations. -->
+    <string name="diag_confirm_clear_title">Clear diagnostics?</string>
+    <string name="diag_confirm_clear_text">The record of crashes and exits is deleted. Set-aside files stay.</string>
+    <string name="diag_confirm_clear">Clear</string>
+    <string name="diag_confirm_delete_title">Delete this file?</string>
+    <string name="diag_confirm_delete_text">It is deleted for good and cannot be restored.</string>
+    <string name="diag_confirm_delete_all_title">Delete all set-aside files?</string>
+    <string name="diag_confirm_delete_all_text">They are deleted for good and cannot be restored. Your PIN is needed for this.</string>
+
+    <!-- What happened (read out by screen readers when it changes). -->
+    <string name="diag_status_cleared">Diagnostics cleared.</string>
+    <string name="diag_status_clear_failed">Not everything could be cleared. Try again.</string>
+    <string name="diag_status_restored">Restored.</string>
+    <string name="diag_status_restore_failed">This file could not be restored.</string>
+    <!-- %1$s: the reason code, such as quarantine.restore-target-exists. -->
+    <string name="diag_status_restore_failed_code">This file could not be restored (%1$s).</string>
+    <string name="diag_status_deleted">Deleted.</string>
+    <string name="diag_status_delete_failed">This file could not be deleted. Try again.</string>
+    <plurals name="diag_status_deleted_all">
+        <item quantity="one">%d set-aside file deleted.</item>
+        <item quantity="other">%d set-aside files deleted.</item>
+    </plurals>
+    <string name="diag_status_nothing_deleted">Nothing was deleted.</string>
+</resources>

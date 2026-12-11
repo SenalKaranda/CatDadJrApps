@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- :core:designsystem strings (00-shared-platform §4: strings in resources; v1 ships English).
+     Kid-facing text is at most three words and always sits next to an icon. -->
+<resources>
+    <!-- Kid themes (00 §7.1): content descriptions of the picker cards, and names in the parent area. -->
+    <string name="ds_theme_signature">Signature</string>
+    <string name="ds_theme_ocean">Ocean</string>
+    <string name="ds_theme_jungle">Jungle</string>
+    <string name="ds_theme_candy">Candy</string>
+    <string name="ds_theme_sunset">Sunset</string>
+    <string name="ds_theme_night_sky">Night Sky</string>
+
+    <!-- UI sizes (00 §7.3): parent area. -->
+    <string name="ds_ui_size_large">Large</string>
+    <string name="ds_ui_size_medium">Medium</string>
+    <string name="ds_ui_size_standard">Standard</string>
+
+    <!-- State descriptions and action labels for accessibility services (never colour only, 00 §8). -->
+    <string name="ds_state_selected">Selected</string>
+    <string name="ds_state_not_selected">Not selected</string>
+    <string name="ds_action_hear_name">Hear the name</string>
+
+    <!-- Kid kit. -->
+    <string name="ds_undo">Undo</string>
+    <string name="ds_redo">Redo</string>
+    <string name="ds_sound">Sound</string>
+    <string name="ds_sound_on">On</string>
+    <string name="ds_sound_off">Off</string>
+    <string name="ds_yes">Yes</string>
+    <string name="ds_no">No</string>
+
+    <!-- The text menu of KidTextField (00 §7.4): these four actions and nothing else. -->
+    <string name="ds_text_cut">Cut</string>
+    <string name="ds_text_copy">Copy</string>
+    <string name="ds_text_paste">Paste</string>
+    <string name="ds_text_select_all">Select all</string>
+
+    <!-- The parent ("Grown-ups") button: hold to open (00 §6.3). -->
+    <string name="ds_grown_ups">Grown-ups</string>
+    <string name="ds_grown_ups_hold">Press and hold to open</string>
+    <string name="ds_grown_ups_open">Open the grown-ups area</string>
+
+    <!-- About screen (00 §7.7): parent area. -->
+    <string name="ds_about_version">v%1$s</string>
+    <string name="ds_about_email_us">Email us</string>
+    <string name="ds_about_more_from">More from %1$s</string>
+
+    <!-- Privacy statement (00 §6.7) and licences screen (00 §7.7): parent area. -->
+    <string name="ds_privacy_title">Privacy</string>
+    <string name="ds_privacy_statement">Nothing leaves this device. This app has no internet access.</string>
+    <string name="ds_licences_title">Licences</string>
+    <string name="ds_licences_show_text">Show the licence</string>
+    <string name="ds_licences_hide_text">Hide the licence</string>
+    <string name="ds_licences_text_shown">Licence shown</string>
+    <string name="ds_licences_text_hidden">Licence hidden</string>
+    <string name="ds_licences_text_missing">The licence text is missing from this build.</string>
+</resources>

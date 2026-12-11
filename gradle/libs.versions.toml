@@ -1,0 +1,169 @@
+# CatDad Jr — single version catalog (00-shared-platform §2, §9.5).
+#
+# Rules (SUBAGENT-BRIEFING §1.3):
+#   * Every version is pinned here. No dynamic versions, no alpha/beta/rc unless a spec names it.
+#   * Adding or bumping anything means updating gradle/verification-metadata.xml in the same change
+#     (docs/build/README.md, "Updating dependency verification").
+#   * Runtime libraries outside AndroidX / Kotlin / Dagger-Hilt need the 00 §9.5 review first.
+#
+# Versions re-checked against primary sources on 2026-12-07 (WP-C01):
+#   Gradle 9.9.3 ........ gradle.org/releases (2026-11-27); wrapper pins distributionSha256Sum
+#   AGP 9.5.3 ........... dl.google.com maven-metadata; needs Gradle >= 9.6.0, JDK 17+, build-tools 36.0.0
+#   Kotlin 2.4.21 ....... see the note on `kotlin` below
+#   KSP 2.3.15 .......... Maven Central (2026-12-02); github.com/google/ksp tag 2.3.15
+#   everything else ..... dl.google.com / repo1.maven.org maven-metadata.xml, latest non-suffixed version
+
+[versions]
+# --- Android SDK levels (00 §2). Read by the convention plugins; do not hard-code them in modules. ---
+android-minSdk = "36"
+android-targetSdk = "37"
+android-compileSdk = "37"
+android-compileSdkMinor = "1"          # compileSdk 37.1 (Compose 1.13 needs it). 37.2 is not installed here.
+
+# --- Build toolchain ---
+agp = "9.5.3"
+# Kotlin: 2.4.21, NOT 2.5.0 (released 2026-12-02), on purpose:
+#   * 00 §2 says "2.5.0, or latest 2.4.x if KSP for 2.5 isn't out yet". The newest KSP is 2.3.15
+#     (2026-12-02). Its own build pins kotlin-base = 2.4.21 and an Analysis API from the 2.4.20 line
+#     (gradle/libs.versions.toml at tag 2.3.15) and its release notes do not mention Kotlin 2.5.
+#     So no KSP release matches Kotlin 2.5 yet; 2.3.15 matches 2.4.21 exactly.
+#   * Gradle 9.9.3 embeds Kotlin 2.4.21, so build-logic and the apps use one Kotlin.
+#   * kotlinx.serialization 1.13.0 is built on Kotlin 2.4.10; Hilt 2.61 does not state 2.5 support.
+# Revisit when a KSP release built against Kotlin 2.5.x ships. The convention plugins fail the build
+# if the Kotlin Gradle plugin on the classpath differs from this version.
+kotlin = "2.4.21"
+ksp = "2.3.15"
+hilt = "2.61"
+
+# --- AndroidX ---
+androidx-compose-bom = "2026.12.00"    # Compose 1.13.1, Material 3 1.5.0, adaptive 1.3.0
+androidx-activity = "1.13.0"
+androidx-core = "1.19.1"
+androidx-lifecycle = "2.11.1"
+androidx-navigation3 = "1.2.2"
+androidx-room3 = "3.0.3"
+androidx-datastore = "1.3.0"
+androidx-ink = "1.0.0"                 # 1.1 is alpha; only if a per-app spec opts in (00 §2)
+androidx-input-motionprediction = "1.0.1"
+androidx-graphics-core = "1.0.4"
+androidx-benchmark = "1.5.0"           # benchmark, macrobenchmark and the baselineprofile plugin
+androidx-profileinstaller = "1.4.1"
+
+# --- Kotlin libraries ---
+kotlinx-serialization = "1.13.0"
+kotlinx-coroutines = "1.11.0"
+
+# --- Test ---
+junit-jupiter = "6.1.3"                # build-logic tests (JVM, Java 17+)
+junit4 = "4.13.2"
+robolectric = "4.18.1"
+# The instrumented Android framework jar that Robolectric runs tests on (WP-C03). catdad.robolectric resolves it
+# through Gradle (so dependency verification covers it) and runs Robolectric offline: Robolectric never downloads
+# it itself. It must be the jar this Robolectric version expects for robolectric-sdk: Robolectric 4.18.1's
+# DefaultSdkProvider maps SDK 37 to android-all-instrumented "17-robolectric-16653203-i7" (needs Java 21+).
+# robolectric-sdk must equal android-targetSdk, the level Robolectric picks by default; catdad.robolectric checks it.
+robolectric-sdk = "37"
+robolectric-androidAll = "17-robolectric-16653203-i7"
+# Screenshot tests (00 §2): Roborazzi library only. Its Gradle plugin is third-party and is NOT on
+# the approved plugin list, so tests set the roborazzi.test.* system properties themselves (WP-C05).
+roborazzi = "1.81.0"
+
+[libraries]
+# --- Gradle plugin artifacts, compiled against by build-logic (compileOnly) ---
+android-gradle-api = { module = "com.android.tools.build:gradle-api", version.ref = "agp" }
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-compose-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+
+# --- Compose (versions come from the BOM) ---
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
+androidx-compose-runtime = { module = "androidx.compose.runtime:runtime" }
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+# ui-tooling and ui-test-manifest each merge an EXPORTED activity into debug builds. A module that
+# adds them must allowlist that activity for debuggable builds (docs/build/README.md).
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+
+# --- AndroidX ---
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+# activity without Compose: :core:storage's Photo Picker contract (ActivityResultContracts.PickVisualMedia, WP-C04).
+androidx-activity = { module = "androidx.activity:activity", version.ref = "androidx-activity" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
+# Lifecycle / DefaultLifecycleObserver: :core:storage's share-cache cleanup on onStart (WP-C04).
+androidx-lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+# ProcessLifecycleOwner: :core:parental ends the parent session when the whole app goes to the background (00 §6.5,
+# WP-C02). Its App Startup initializer (ProcessLifecycleInitializer) is on catdad.security's known-safe list.
+androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "androidx-navigation3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "androidx-navigation3" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "androidx-room3" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "androidx-room3" }
+androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "androidx-datastore" }
+# datastore-core: DataStoreFactory, Serializer, FileStorage and the corruption handler, without the Okio storage.
+# `androidx.datastore:datastore` adds com.squareup.okio:okio to the runtime classpath (a third-party library that
+# would need the 00 §9.5 review), so core modules use this artifact (WP-C03).
+androidx-datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "androidx-datastore" }
+androidx-ink-authoring = { module = "androidx.ink:ink-authoring", version.ref = "androidx-ink" }
+androidx-ink-brush = { module = "androidx.ink:ink-brush", version.ref = "androidx-ink" }
+androidx-ink-geometry = { module = "androidx.ink:ink-geometry", version.ref = "androidx-ink" }
+androidx-ink-rendering = { module = "androidx.ink:ink-rendering", version.ref = "androidx-ink" }
+androidx-ink-strokes = { module = "androidx.ink:ink-strokes", version.ref = "androidx-ink" }
+androidx-ink-storage = { module = "androidx.ink:ink-storage", version.ref = "androidx-ink" }
+androidx-input-motionprediction = { module = "androidx.input:input-motionprediction", version.ref = "androidx-input-motionprediction" }
+androidx-graphics-core = { module = "androidx.graphics:graphics-core", version.ref = "androidx-graphics-core" }
+androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidx-profileinstaller" }
+androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "androidx-benchmark" }
+
+# --- DI ---
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+
+# --- Kotlin libraries ---
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+
+# --- Test ---
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit-jupiter" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+# JUnit 4 style tests (Robolectric, Roborazzi) run on the JUnit Platform through the vintage engine.
+junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+robolectric-android-all-instrumented = { module = "org.robolectric:android-all-instrumented", version.ref = "robolectric-androidAll" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+
+[plugins]
+# Approved third-party Gradle plugins (WP-C01 conduct): AGP, Kotlin, KSP, Hilt, Room 3, baselineprofile.
+# With AGP 9 built-in Kotlin there is no org.jetbrains.kotlin.android plugin; do not add it.
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+android-test = { id = "com.android.test", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+androidx-room3 = { id = "androidx.room3", version.ref = "androidx-room3" }
+androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidx-benchmark" }
+
+# Convention plugins from build-logic/ (no version: they come from the included build).
+catdad-android-application = { id = "catdad.android.application" }
+catdad-android-library = { id = "catdad.android.library" }
+catdad-compose = { id = "catdad.compose" }
+catdad-jvm-library = { id = "catdad.jvm.library" }
+catdad-robolectric = { id = "catdad.robolectric" }
+catdad-serialization = { id = "catdad.serialization" }
+catdad-baselineprofile = { id = "catdad.baselineprofile" }
+catdad-security = { id = "catdad.security" }
+catdad-root = { id = "catdad.root" }

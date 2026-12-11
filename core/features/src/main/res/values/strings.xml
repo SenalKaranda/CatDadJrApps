@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:features strings (00-shared-platform §5.3, §5.4, §6.7 item 2). Parent-facing: plain English, short.
+  Feature descriptions are one line.
+-->
+<resources>
+    <!-- Age presets (00 §5.3). -->
+    <string name="features_preset_little">Little (4–5)</string>
+    <string name="features_preset_growing">Growing (6–7)</string>
+    <string name="features_preset_big_kid">Big Kid (8–9)</string>
+    <string name="features_preset_custom">Custom</string>
+    <string name="features_preset_current">Age preset: %1$s</string>
+
+    <!-- Parent panel: the saved settings could not be used and were reset. %1$s is the preset name, "Little (4–5)". -->
+    <string name="features_reset_notice">The saved feature settings could not be read, so they were reset to %1$s. Please check them below.</string>
+    <string name="features_reset_notice_dismiss">Dismiss</string>
+
+    <!-- Parent panel: switch state and dependency notes (00 §5.2 rule 5). %1$s is a list of feature titles. -->
+    <string name="features_state_on">On</string>
+    <string name="features_state_off">Off</string>
+    <string name="features_note_needs">Needs %1$s.</string>
+    <string name="features_note_turns_on">Turning this on also turns on %1$s.</string>
+    <string name="features_note_turns_off">Turning this off also turns off %1$s.</string>
+    <string name="features_list_separator">", "</string>
+
+    <!-- Groups of the common flags. -->
+    <string name="features_group_words">Words and speech</string>
+    <string name="features_group_creations">Saving and sharing</string>
+    <string name="features_group_look_and_sound">Look and sound</string>
+
+    <!-- Common flags (00 §5.4). -->
+    <string name="features_common_labels_title">Words under buttons</string>
+    <string name="features_common_labels_description">Shows a word under each button. Off: pictures only.</string>
+    <string name="features_common_spoken_labels_title">Spoken names</string>
+    <string name="features_common_spoken_labels_description">Press and hold a button to hear its name, using voices already on this device.</string>
+    <string name="features_common_save_to_gallery_title">Save to Photos</string>
+    <string name="features_common_save_to_gallery_description">Your child can save pictures to this device\'s photo gallery.</string>
+    <string name="features_common_share_title">Sharing</string>
+    <string name="features_common_share_description">Your child can send creations to other apps. Asks for your PIN each time unless you change that.</string>
+    <string name="features_common_import_photos_title">Add photos</string>
+    <string name="features_common_import_photos_description">Your child can pick photos from this device to use in creations.</string>
+    <string name="features_common_kid_theme_picker_title">Choose colours</string>
+    <string name="features_common_kid_theme_picker_description">Your child can change the app\'s colour theme.</string>
+    <string name="features_common_sounds_title">Sounds</string>
+    <string name="features_common_sounds_description">Sound effects and words spoken automatically. Your child gets a mute button.</string>
+    <string name="features_common_haptics_title">Vibration</string>
+    <string name="features_common_haptics_description">A gentle buzz when buttons are pressed.</string>
+    <string name="features_common_calm_motion_title">Calm motion</string>
+    <string name="features_common_calm_motion_description">Fewer bouncy animations and no sparkles.</string>
+    <string name="features_common_delete_title">Delete creations</string>
+    <string name="features_common_delete_description">Your child can delete their own creations. It asks first and can be undone for 5 seconds.</string>
+</resources>

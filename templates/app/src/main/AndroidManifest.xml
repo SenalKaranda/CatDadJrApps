@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CatDad Jr app manifest — TEMPLATE. Copy to <app>/src/main/AndroidManifest.xml.
+
+  Spec: docs/specs/00-shared-platform.md §4 (single activity), §8.6 (FileProvider), §8.8 (backup),
+        §9.1 (permissions), §9.2 (components), §9.6 (build-failing checks);
+        docs/agents/SUBAGENT-BRIEFING.md §1.1, §1.2, §1.4, §1.8.
+
+  The catdad.security plugin audits the MERGED manifest of every variant and fails the build on any
+  deviation (docs/build/README.md). When you copy this file:
+    * Replace .MainActivity, the label, the icon and the theme. Nothing else needs to change.
+    * No <uses-permission> unless the app's spec lists it. Then add it here AND declare it in the
+      module's build file: catdadSecurity { permissions.allow("…", reason = "<spec section>") }.
+      The permissions of 00 §9.1 (INTERNET, storage, location, camera, …) can never be allowed.
+    * Every component is android:exported="false", except the one entry activity below, whose only
+      intent filter is MAIN + LAUNCHER. Any other exported component needs a spec section and
+      catdadSecurity { exportedComponents.allow("…", reason = "…") }.
+    * Never add android:usesCleartextTraffic, android:networkSecurityConfig, android:debuggable or
+      android:backupAgent.
+    * android:fullBackupContent is not needed: it is only read on Android 11 and lower (minSdk is 36).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      00 §8.8: Android's own backup, limited by data_extraction_rules.xml (parental.pb excluded).
+      00 §9.2: intentMatchingFlags="enforceIntentFilter" (Android 16 Safer Intents) is mandatory.
+      00 §2.1: predictive back and resizable windows are always on.
+    -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:intentMatchingFlags="enforceIntentFilter"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CatDadJr">
+
+        <!-- 00 §4, §9.2: the single activity; the only exported component, MAIN/LAUNCHER only. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          00 §8.6: sharing goes through FileProvider only. Not exported; access is by per-URI grants
+          (FLAG_GRANT_READ_URI_PERMISSION). file_paths.xml exposes cacheDir/share/ and nothing else.
+          :core:storage declares this same element, so an app that depends on it has the provider even
+          without this copy; keep the two identical (the merger folds them into one). An app with no
+          share feature replaces this element with
+          <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+          00 §9.2: remove androidx.emoji2's EmojiCompatInitializer. It would load a downloadable emoji
+          font through Google Play Services at app start; system emoji on API 36+ is enough.
+          The build fails if this initializer survives the manifest merge. The provider itself
+          (androidx.startup, pulled in by Compose) stays: it is on the known-safe list.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+
+</manifest>

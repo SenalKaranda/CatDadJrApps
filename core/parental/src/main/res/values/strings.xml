@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:parental (WP-C02): the PIN prompt, the first-run setup (00-shared-platform §6.2 steps 1–3), "Forgot PIN"
+  (§6.6), change PIN and new recovery code. Parent-facing: plain adult text. Never put a PIN or a code into a string.
+-->
+<resources>
+    <!-- PIN prompt titles, by GateReason. -->
+    <string name="parental_title_open">Grown-ups only</string>
+    <string name="parental_title_exit">Enter your PIN to leave the app</string>
+    <string name="parental_title_share">Enter your PIN to share</string>
+    <string name="parental_title_import">Enter your PIN to add a photo</string>
+    <string name="parental_title_delete_all">Enter your PIN to delete everything</string>
+    <string name="parental_title_change_pin">Enter your current PIN</string>
+    <string name="parental_title_new_code">Enter your PIN to make a new recovery code</string>
+    <string name="parental_title_app_action">Enter your parent PIN</string>
+    <string name="parental_enter_pin">Enter your parent PIN.</string>
+
+    <!-- PIN pad. -->
+    <string name="parental_key_delete">Delete</string>
+    <string name="parental_key_ok">OK</string>
+    <!-- What a screen reader says for every digit key while "Read PIN keys aloud" is off: never which digit. -->
+    <string name="parental_key_pin">PIN key</string>
+    <!-- The same for every key of the recovery-code pad: never which character. -->
+    <string name="parental_key_code">Recovery code key</string>
+    <string name="parental_no_digits">No digits entered</string>
+    <plurals name="parental_digits_entered">
+        <item quantity="one">%d digit entered</item>
+        <item quantity="other">%d digits entered</item>
+    </plurals>
+    <string name="parental_cancel">Cancel</string>
+    <string name="parental_back">Back</string>
+    <string name="parental_checking">Checking…</string>
+    <string name="parental_forgot_pin">Forgot PIN?</string>
+
+    <!-- Answers. -->
+    <plurals name="parental_wrong_pin_free_left">
+        <item quantity="one">That PIN isn\'t right. %d more try before a short wait.</item>
+        <item quantity="other">That PIN isn\'t right. %d more tries before a short wait.</item>
+    </plurals>
+    <string name="parental_wrong_pin_wait">That PIN isn\'t right. Time for a short break.</string>
+    <string name="parental_wrong_code">That code isn\'t right.</string>
+    <string name="parental_wrong_code_wait">That code isn\'t right. Time for a short break.</string>
+    <string name="parental_locked_out">Too many tries. You can try again in %1$s.</string>
+    <string name="parental_error">Something went wrong. Please try again.</string>
+    <string name="parental_not_set">No parent PIN is set yet.</string>
+    <string name="parental_pin_changed_enter">Your PIN was changed. Enter your new PIN.</string>
+
+    <!-- Recovery code entry ("Forgot PIN", 00 §6.6). -->
+    <string name="parental_recovery_title">Enter your recovery code</string>
+    <string name="parental_recovery_hint">The 12-character code you wrote down when you set the PIN.</string>
+    <plurals name="parental_recovery_entered">
+        <item quantity="one">%1$d of %2$d characters entered</item>
+        <item quantity="other">%1$d of %2$d characters entered</item>
+    </plurals>
+    <string name="parental_recovery_lost">Lost the code too? The only way back is Android Settings → Apps → this app → Storage → Clear storage. That deletes everything in this app, including your child\'s creations.</string>
+
+    <!-- Choosing a PIN. -->
+    <string name="parental_set_title">Set a parent PIN</string>
+    <string name="parental_new_title">Choose a new PIN</string>
+    <string name="parental_set_hint">4 to 8 digits. 6 is a good length.</string>
+    <string name="parental_confirm_title">Enter the PIN again</string>
+    <string name="parental_mismatch">The PINs didn\'t match. Let\'s try again.</string>
+    <string name="parental_trivial_title">Easy to guess</string>
+    <string name="parental_trivial_text">This PIN is easy to guess, like 1234, 1111 or a year. Children are good at guessing!</string>
+    <string name="parental_trivial_change">Choose another</string>
+    <string name="parental_trivial_keep">Use it anyway</string>
+
+    <!-- The recovery code (00 §6.2 step 3). -->
+    <string name="parental_code_title">Your recovery code</string>
+    <string name="parental_code_text">Write this code down and keep it somewhere safe, away from your child. If you forget your PIN, this code is the only way back in.</string>
+    <string name="parental_code_new_text">Write down your new recovery code. Your old code stops working when you tap Done.</string>
+    <string name="parental_code_activates">The code works once you tap Done.</string>
+    <!-- What a screen reader says for the shown recovery code while "Read PIN keys aloud" is off: never the code. -->
+    <string name="parental_code_shown">Recovery code shown on screen — write it down</string>
+    <string name="parental_code_written">I wrote it down</string>
+    <string name="parental_done">Done</string>
+    <string name="parental_saving">Saving…</string>
+    <string name="parental_save_failed">Couldn\'t save. Please try again.</string>
+    <string name="parental_try_again">Try again</string>
+
+    <!-- First run (00 §6.2 step 1). -->
+    <string name="parental_welcome_title">Welcome, grown-up!</string>
+    <string name="parental_welcome_text">Set a parent PIN to keep settings, sharing and other grown-up things away from little fingers.</string>
+    <string name="parental_welcome_recovery">You\'ll also get a recovery code in case you forget the PIN. If you lose both, the only way back is to clear this app\'s storage in Android Settings, which deletes everything in the app, including your child\'s creations.</string>
+    <string name="parental_welcome_previous">If you set a PIN before, for example on another device, it isn\'t kept: please set one now.</string>
+    <string name="parental_welcome_start">Set a PIN</string>
+    <string name="parental_not_now">Not now</string>
+
+    <!-- Security section results. -->
+    <string name="parental_pin_changed">Your PIN was changed.</string>
+    <string name="parental_code_replaced">Your new recovery code is ready. The old one no longer works.</string>
+</resources>

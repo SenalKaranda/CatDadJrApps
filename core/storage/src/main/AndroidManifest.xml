@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :core:storage library manifest (WP-C04). Merged into every app that depends on this library.
+
+  Spec: docs/specs/00-shared-platform.md §8.1 (cacheDir/share/ is the only share location), §8.6 (share flow),
+        §9.2 (components: FileProvider is the only ContentProvider of our own, never exported).
+
+  The share flow (studio.catdad.jr.core.storage.share) needs this FileProvider, so it is declared here and every app
+  inherits it. It is the element of templates/app/src/main/AndroidManifest.xml, attribute for attribute: an app built
+  from the template declares the same element, and the manifest merger folds the two into one. Keep them identical
+  (FileProviderDeclarationTest checks it); any difference is a merge conflict in the app.
+
+  * Not exported. Other apps reach a file only through the per-URI read grant of a share intent
+    (FLAG_GRANT_READ_URI_PERMISSION), never through the provider itself.
+  * @xml/file_paths exposes cacheDir/share/ and nothing else. This library ships a copy of the template's
+    file_paths.xml; the app's own copy (from the template) takes precedence, and catdad.security audits both.
+  * An app without sharing removes the provider in its own manifest with tools:node="remove".
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
